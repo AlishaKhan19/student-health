@@ -102,7 +102,7 @@ function WaterTab({ today, onChanged }: { today: string; onChanged: () => void }
 
   const { data, isLoading } = useQuery({
     queryKey: ['tracking-water', today],
-    queryFn: () => get<{ items: WaterLog[]; totalMl: number }>(`/tracking/water?from=${today}&to=${today}`),
+    queryFn: () => get<{ items: WaterLog[]; totalMl: number }>(withTz(`/tracking/water?from=${today}&to=${today}`)),
   });
 
   const add = useMutation({
@@ -233,7 +233,7 @@ function ExerciseTab({ today, onChanged }: { today: string; onChanged: () => voi
 
   const { data, isLoading } = useQuery({
     queryKey: ['tracking-exercise', today],
-    queryFn: () => get<{ items: ExerciseLog[]; totalMinutes: number }>(`/tracking/exercise?from=${today}&to=${today}`),
+    queryFn: () => get<{ items: ExerciseLog[]; totalMinutes: number }>(withTz(`/tracking/exercise?from=${today}&to=${today}`)),
   });
 
   const add = useMutation({
@@ -372,7 +372,7 @@ function NutritionTab({ today, onChanged }: { today: string; onChanged: () => vo
 
   const { data, isLoading } = useQuery({
     queryKey: ['tracking-nutrition', today],
-    queryFn: () => get<{ items: NutritionLog[] }>(`/tracking/nutrition?from=${today}&to=${today}`),
+    queryFn: () => get<{ items: NutritionLog[] }>(withTz(`/tracking/nutrition?from=${today}&to=${today}`)),
   });
 
   const add = useMutation({
